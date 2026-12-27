@@ -1,12 +1,30 @@
-import { pgTable, serial, text, timestamp } from 'drizzle-orm/pg-core'
+import {
+  boolean,
+  index,
+  integer,
+  pgTable,
+  serial,
+  text,
+  timestamp,
+} from 'drizzle-orm/pg-core'
+
+export const materi = pgTable('materi', {
+  id: text('id').primaryKey(),
+  judul: text('judul').notNull(),
+  deskripsi: text('deskripsi').notNull(),
+  ringkasan: text('ringkasan').notNull(),
+  level: text('level').notNull(),
+  urutan: integer('urutan').notNull().default(1),
+  createdAt: timestamp('created_at').defaultNow().notNull(),
+})
+
+export type Materi = typeof materi.$inferSelect
 
 export const todos = pgTable('todos', {
   id: serial().primaryKey(),
   title: text().notNull(),
   createdAt: timestamp('created_at').defaultNow(),
 })
-
-import { boolean, index } from 'drizzle-orm/pg-core'
 
 export const user = pgTable('user', {
   id: text('id').primaryKey(),
