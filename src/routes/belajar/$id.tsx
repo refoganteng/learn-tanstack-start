@@ -1,5 +1,9 @@
 import { Link, createFileRoute } from '@tanstack/react-router'
+import { createServerFn } from '@tanstack/react-start'
+import { eq } from 'drizzle-orm'
 import { ArrowLeft, BookOpen } from 'lucide-react'
+import { db } from '#/db/index'
+import { materi } from '#/db/schema'
 import { Badge } from '#/components/ui/badge'
 import { buttonVariants } from '#/components/ui/button'
 import {
@@ -10,44 +14,27 @@ import {
   CardTitle,
 } from '#/components/ui/card'
 
+const getMateriById = createServerFn({ method: 'GET' })
+  .validator((id: string) => id)
+  .handler(async ({ data: id }) => {
+    const [item] = await db.select().from(materi).where(eq(materi.id, id))
+    return item ?? null
+  })
+
 export const Route = createFileRoute('/belajar/$id')({
+  loader: ({ params }) => getMateriById({ data: params.id }),
   component: BelajarDetailPage,
 })
 
-const detailMateri: Record<
-  string,
-  { judul: string; level: string; ringkasan: string }
-> = {
-  router: {
-    judul: 'TanStack Router',
-    level: 'pemula',
-    ringkasan:
-      'Mengatur navigasi, dynamic route ($id), dan URL search params secara 100% type-safe.',
-  },
-  query: {
-    judul: 'TanStack Query',
-    level: 'pemula',
-    ringkasan:
-      'Mengelola server state: fetching, caching, loading/error state, dan sinkronisasi data otomatis.',
-  },
-  start: {
-    judul: 'TanStack Start (SSR & Server Fn)',
-    level: 'lanjutan',
-    ringkasan:
-      'Framework full-stack React dengan SSR, Route Loader, dan Server Functions.',
-  },
-}
-
 function BelajarDetailPage() {
   const { id } = Route.useParams()
-  const materi = detailMateri[id]
+  const materiItem = Route.useLoaderData()
 
   return (
     <main className="page-wrap px-4 py-12">
       <div className="mb-6">
         <Link
           to="/belajar"
-          search={{ level: 'semua' }}
           className={buttonVariants({
             variant: 'ghost',
             size: 'sm',
@@ -66,28 +53,33 @@ function BelajarDetailPage() {
               <BookOpen className="size-3" />
               Param: {id}
             </Badge>
-            {materi && (
+            {materiItem && (
               <Badge variant="outline" className="capitalize">
-                {materi.level}
+                {materiItem.level}
               </Badge>
             )}
           </div>
           <CardTitle className="text-2xl">
-            {materi ? materi.judul : `Materi "${id}" tidak ditemukan`}
+            {materiItem ? materiItem.judul : `Materi "${id}" tidak ditemukan`}
           </CardTitle>
           <CardDescription>
-            {materi
-              ? materi.ringkasan
+            {materiItem
+              ? materiItem.ringkasan
               : 'Coba pilih materi yang tersedia dari halaman daftar.'}
           </CardDescription>
         </CardHeader>
 
         <CardContent>
-          <p className="text-sm text-muted-foreground">
-            Halaman ini membaca parameter dinamis dari URL lewat{' '}
-            <code>Route.useParams()</code> dengan nilai{' '}
-            <code>id = &quot;{id}&quot;</code>.
-          </p>
+          {materiItem ? (
+            <p className="text-sm text-muted-foreground">
+              {materiItem.deskripsi}
+            </p>
+          ) : (
+            <p className="text-sm text-muted-foreground">
+              Data tidak ditemukan di tabel <code>materi</code> untuk{' '}
+              <code>id = &quot;{id}&quot;</code>.
+            </p>
+          )}
         </CardContent>
       </Card>
     </main>
