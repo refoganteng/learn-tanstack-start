@@ -11,6 +11,8 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as QueryLabRouteImport } from './routes/query-lab'
+import { Route as TableLabRouteImport } from './routes/table-lab'
 import { Route as BelajarIndexRouteImport } from './routes/belajar/index'
 import { Route as BelajarIdRouteImport } from './routes/belajar/$id'
 import { Route as DemoBetterAuthRouteImport } from './routes/demo/better-auth'
@@ -26,6 +28,16 @@ const IndexRoute = IndexRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QueryLabRoute = QueryLabRouteImport.update({
+  id: '/query-lab',
+  path: '/query-lab',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TableLabRoute = TableLabRouteImport.update({
+  id: '/table-lab',
+  path: '/table-lab',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BelajarIndexRoute = BelajarIndexRouteImport.update({
@@ -62,6 +74,8 @@ const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/query-lab': typeof QueryLabRoute
+  '/table-lab': typeof TableLabRoute
   '/belajar/$id': typeof BelajarIdRoute
   '/demo/better-auth': typeof DemoBetterAuthRoute
   '/demo/drizzle': typeof DemoDrizzleRoute
@@ -72,6 +86,8 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/query-lab': typeof QueryLabRoute
+  '/table-lab': typeof TableLabRoute
   '/belajar/$id': typeof BelajarIdRoute
   '/demo/better-auth': typeof DemoBetterAuthRoute
   '/demo/drizzle': typeof DemoDrizzleRoute
@@ -83,6 +99,8 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/query-lab': typeof QueryLabRoute
+  '/table-lab': typeof TableLabRoute
   '/belajar/$id': typeof BelajarIdRoute
   '/demo/better-auth': typeof DemoBetterAuthRoute
   '/demo/drizzle': typeof DemoDrizzleRoute
@@ -95,6 +113,8 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/query-lab'
+    | '/table-lab'
     | '/belajar/$id'
     | '/demo/better-auth'
     | '/demo/drizzle'
@@ -105,6 +125,8 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/query-lab'
+    | '/table-lab'
     | '/belajar/$id'
     | '/demo/better-auth'
     | '/demo/drizzle'
@@ -115,6 +137,8 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/about'
+    | '/query-lab'
+    | '/table-lab'
     | '/belajar/$id'
     | '/demo/better-auth'
     | '/demo/drizzle'
@@ -126,6 +150,8 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  QueryLabRoute: typeof QueryLabRoute
+  TableLabRoute: typeof TableLabRoute
   BelajarIdRoute: typeof BelajarIdRoute
   DemoBetterAuthRoute: typeof DemoBetterAuthRoute
   DemoDrizzleRoute: typeof DemoDrizzleRoute
@@ -148,6 +174,20 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/query-lab': {
+      id: '/query-lab'
+      path: '/query-lab'
+      fullPath: '/query-lab'
+      preLoaderRoute: typeof QueryLabRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/table-lab': {
+      id: '/table-lab'
+      path: '/table-lab'
+      fullPath: '/table-lab'
+      preLoaderRoute: typeof TableLabRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/belajar/': {
@@ -198,6 +238,8 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  QueryLabRoute: QueryLabRoute,
+  TableLabRoute: TableLabRoute,
   BelajarIdRoute: BelajarIdRoute,
   DemoBetterAuthRoute: DemoBetterAuthRoute,
   DemoDrizzleRoute: DemoDrizzleRoute,

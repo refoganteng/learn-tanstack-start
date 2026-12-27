@@ -38,6 +38,20 @@ export default function Header() {
           >
             Belajar
           </Link>
+          <Link
+            to="/query-lab"
+            className="nav-link"
+            activeProps={{ className: 'nav-link is-active' }}
+          >
+            Query Lab
+          </Link>
+          <Link
+            to="/table-lab"
+            className="nav-link"
+            activeProps={{ className: 'nav-link is-active' }}
+          >
+            Table Lab
+          </Link>
           <a
             href="https://tanstack.com/start/latest/docs/framework/react/overview"
             className="nav-link"
