@@ -1,86 +1,94 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { Link, createFileRoute } from '@tanstack/react-router'
+import { ArrowRight } from 'lucide-react'
+import { Badge } from '#/components/ui/badge'
+import { buttonVariants } from '#/components/ui/button'
+import {
+  Card,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from '#/components/ui/card'
 
-export const Route = createFileRoute('/')({ component: App })
+export const Route = createFileRoute('/')({ component: HomePage })
 
-function App() {
+const labs = [
+  {
+    bab: 'Bab 1 & 2',
+    judul: 'Router & Server Functions',
+    deskripsi:
+      'File-based routing, dynamic params ($id), search params, dan CRUD Drizzle ke PostgreSQL.',
+    to: '/belajar' as const,
+  },
+  {
+    bab: 'Bab 3',
+    judul: 'TanStack Query Lab',
+    deskripsi:
+      'Cache queryOptions, staleTime, background refetch, useMutation, dan optimistic delete.',
+    to: '/query-lab' as const,
+  },
+  {
+    bab: 'Bab 4',
+    judul: 'TanStack Table v9 Lab',
+    deskripsi:
+      'Headless table modular dengan sorting, global search, column filter, dan pagination.',
+    to: '/table-lab' as const,
+  },
+  {
+    bab: 'Bab 5',
+    judul: 'TanStack Form + Zod',
+    deskripsi:
+      'Validasi client & server dengan 1 schema Zod dan async validation slug ke database.',
+    to: '/form-lab' as const,
+  },
+  {
+    bab: 'Bab 6',
+    judul: 'Auth Guard & Middleware',
+    deskripsi:
+      'Pathless layout _authenticated, beforeLoad redirect, dan proteksi server function.',
+    to: '/dashboard' as const,
+  },
+]
+
+function HomePage() {
   return (
-    <main className="page-wrap px-4 pt-14 pb-8">
-      <section className="island-shell rise-in relative overflow-hidden rounded-[2rem] px-6 py-10 sm:px-10 sm:py-14">
-        <div className="pointer-events-none absolute -top-24 -left-20 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(79,184,178,0.32),transparent_66%)]" />
-        <div className="pointer-events-none absolute -right-20 -bottom-20 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(47,106,74,0.18),transparent_66%)]" />
-        <p className="island-kicker mb-3">TanStack Start Base Template</p>
-        <h1 className="display-title mb-5 max-w-3xl text-4xl leading-[1.02] font-bold tracking-tight text-sea-ink sm:text-6xl">
-          Start simple, ship quickly.
+    <main className="page-wrap px-4 py-14">
+      <section className="mb-10 max-w-2xl space-y-3">
+        <p className="island-kicker">TanStack Start Playground</p>
+        <h1 className="display-title text-4xl font-bold tracking-tight sm:text-5xl">
+          Belajar TanStack dari 0.
         </h1>
-        <p className="mb-8 max-w-2xl text-base text-sea-ink-soft sm:text-lg">
-          This base starter intentionally keeps things light: two routes, clean
-          structure, and the essentials you need to build from scratch.
+        <p className="text-base text-muted-foreground">
+          Satu workspace full-stack untuk latihan Router, Start Server
+          Functions, Query, Table v9, Form, Drizzle, dan Better Auth.
         </p>
-        <div className="flex flex-wrap gap-3">
-          <a
-            href="/about"
-            className="rounded-full border border-[rgba(50,143,151,0.3)] bg-[rgba(79,184,178,0.14)] px-5 py-2.5 text-sm font-semibold text-lagoon-deep no-underline transition hover:-translate-y-0.5 hover:bg-[rgba(79,184,178,0.24)]"
-          >
-            About This Starter
-          </a>
-          <a
-            href="https://tanstack.com/router"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-full border border-[rgba(23,58,64,0.2)] bg-white/50 px-5 py-2.5 text-sm font-semibold text-sea-ink no-underline transition hover:-translate-y-0.5 hover:border-[rgba(23,58,64,0.35)]"
-          >
-            Router Guide
-          </a>
-        </div>
       </section>
 
-      <section className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {[
-          [
-            'Type-Safe Routing',
-            'Routes and links stay in sync across every page.',
-          ],
-          [
-            'Server Functions',
-            'Call server code from your UI without creating API boilerplate.',
-          ],
-          [
-            'Streaming by Default',
-            'Ship progressively rendered responses for faster experiences.',
-          ],
-          [
-            'Tailwind Native',
-            'Design quickly with utility-first styling and reusable tokens.',
-          ],
-        ].map(([title, desc], index) => (
-          <article
-            key={title}
-            className="island-shell feature-card rise-in rounded-2xl p-5"
-            style={{ animationDelay: `${index * 90 + 80}ms` }}
-          >
-            <h2 className="mb-2 text-base font-semibold text-sea-ink">
-              {title}
-            </h2>
-            <p className="m-0 text-sm text-sea-ink-soft">{desc}</p>
-          </article>
+      <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {labs.map((lab) => (
+          <Card key={lab.to} className="justify-between">
+            <CardHeader>
+              <Badge variant="secondary" className="mb-1">
+                {lab.bab}
+              </Badge>
+              <CardTitle>{lab.judul}</CardTitle>
+              <CardDescription>{lab.deskripsi}</CardDescription>
+            </CardHeader>
+            <CardFooter>
+              <Link
+                to={lab.to}
+                className={buttonVariants({
+                  variant: 'outline',
+                  size: 'sm',
+                  className: 'w-full justify-between no-underline',
+                })}
+              >
+                Buka Lab
+                <ArrowRight className="size-4" />
+              </Link>
+            </CardFooter>
+          </Card>
         ))}
-      </section>
-
-      <section className="island-shell mt-8 rounded-2xl p-6">
-        <p className="island-kicker mb-2">Quick Start</p>
-        <ul className="m-0 list-disc space-y-2 pl-5 text-sm text-sea-ink-soft">
-          <li>
-            Edit <code>src/routes/index.tsx</code> to customize the home page.
-          </li>
-          <li>
-            Update <code>src/components/Header.tsx</code> and{' '}
-            <code>src/components/Footer.tsx</code> for brand links.
-          </li>
-          <li>
-            Add routes in <code>src/routes</code> and tweak visual tokens in{' '}
-            <code>src/styles.css</code>.
-          </li>
-        </ul>
       </section>
     </main>
   )
