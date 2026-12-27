@@ -10,9 +10,12 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as FormLabRouteImport } from './routes/form-lab'
 import { Route as QueryLabRouteImport } from './routes/query-lab'
 import { Route as TableLabRouteImport } from './routes/table-lab'
+import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as BelajarIndexRouteImport } from './routes/belajar/index'
 import { Route as BelajarIdRouteImport } from './routes/belajar/$id'
 import { Route as DemoBetterAuthRouteImport } from './routes/demo/better-auth'
@@ -25,9 +28,18 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRoute = AuthenticatedRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FormLabRoute = FormLabRouteImport.update({
+  id: '/form-lab',
+  path: '/form-lab',
   getParentRoute: () => rootRouteImport,
 } as any)
 const QueryLabRoute = QueryLabRouteImport.update({
@@ -39,6 +51,11 @@ const TableLabRoute = TableLabRouteImport.update({
   id: '/table-lab',
   path: '/table-lab',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => AuthenticatedRoute,
 } as any)
 const BelajarIndexRoute = BelajarIndexRouteImport.update({
   id: '/belajar/',
@@ -74,8 +91,10 @@ const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/form-lab': typeof FormLabRoute
   '/query-lab': typeof QueryLabRoute
   '/table-lab': typeof TableLabRoute
+  '/dashboard': typeof AuthenticatedDashboardRoute
   '/belajar/$id': typeof BelajarIdRoute
   '/demo/better-auth': typeof DemoBetterAuthRoute
   '/demo/drizzle': typeof DemoDrizzleRoute
@@ -86,8 +105,10 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/form-lab': typeof FormLabRoute
   '/query-lab': typeof QueryLabRoute
   '/table-lab': typeof TableLabRoute
+  '/dashboard': typeof AuthenticatedDashboardRoute
   '/belajar/$id': typeof BelajarIdRoute
   '/demo/better-auth': typeof DemoBetterAuthRoute
   '/demo/drizzle': typeof DemoDrizzleRoute
@@ -98,9 +119,12 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteWithChildren
   '/about': typeof AboutRoute
+  '/form-lab': typeof FormLabRoute
   '/query-lab': typeof QueryLabRoute
   '/table-lab': typeof TableLabRoute
+  '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/belajar/$id': typeof BelajarIdRoute
   '/demo/better-auth': typeof DemoBetterAuthRoute
   '/demo/drizzle': typeof DemoDrizzleRoute
@@ -113,8 +137,10 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/form-lab'
     | '/query-lab'
     | '/table-lab'
+    | '/dashboard'
     | '/belajar/$id'
     | '/demo/better-auth'
     | '/demo/drizzle'
@@ -125,8 +151,10 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/form-lab'
     | '/query-lab'
     | '/table-lab'
+    | '/dashboard'
     | '/belajar/$id'
     | '/demo/better-auth'
     | '/demo/drizzle'
@@ -136,9 +164,12 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/_authenticated'
     | '/about'
+    | '/form-lab'
     | '/query-lab'
     | '/table-lab'
+    | '/_authenticated/dashboard'
     | '/belajar/$id'
     | '/demo/better-auth'
     | '/demo/drizzle'
@@ -149,7 +180,9 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRoute: typeof AuthenticatedRouteWithChildren
   AboutRoute: typeof AboutRoute
+  FormLabRoute: typeof FormLabRoute
   QueryLabRoute: typeof QueryLabRoute
   TableLabRoute: typeof TableLabRoute
   BelajarIdRoute: typeof BelajarIdRoute
@@ -169,11 +202,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/about': {
       id: '/about'
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/form-lab': {
+      id: '/form-lab'
+      path: '/form-lab'
+      fullPath: '/form-lab'
+      preLoaderRoute: typeof FormLabRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/query-lab': {
@@ -189,6 +236,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/table-lab'
       preLoaderRoute: typeof TableLabRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/dashboard': {
+      id: '/_authenticated/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof AuthenticatedDashboardRouteImport
+      parentRoute: typeof AuthenticatedRoute
     }
     '/belajar/': {
       id: '/belajar/'
@@ -235,9 +289,23 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AuthenticatedRouteChildren {
+  AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
+}
+
+const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
+  AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
+}
+
+const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(
+  AuthenticatedRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRoute: AuthenticatedRouteWithChildren,
   AboutRoute: AboutRoute,
+  FormLabRoute: FormLabRoute,
   QueryLabRoute: QueryLabRoute,
   TableLabRoute: TableLabRoute,
   BelajarIdRoute: BelajarIdRoute,
